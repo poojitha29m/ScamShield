@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Detection | ScamShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">🛡️ ScamShield <span>AI</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </div>
+</nav>
+
+<main class="result-page">
+    <div class="result-heading">
+        <div class="eyebrow">MESSAGE SECURITY</div>
+        <h1>SMS Scam Detection</h1>
+        <p>Check suspicious text messages before responding or clicking links.</p>
+    </div>
+
+    <section class="scanner-card">
+        <div class="feature-icon">💬</div>
+        <h2>Analyze Your Message</h2>
+        <p>Paste the SMS you received. ScamShield AI will look for suspicious patterns.</p>
+
+        <form action="{{ url_for('analyze') }}" method="POST" id="scanForm">
+            <input type="hidden" name="input_type" value="SMS">
+
+            <label class="field-label" for="content">Enter your SMS message</label>
+
+            <textarea
+                id="content"
+                name="content"
+                rows="8"
+                maxlength="10000"
+                placeholder="Paste your suspicious SMS here..."
+                required></textarea>
+
+            <div class="textarea-footer">
+                <span>Do not enter real OTPs, PINs or passwords.</span>
+                <span id="charCount">0 / 10000</span>
+            </div>
+
+            <button type="submit" class="scan-button" id="scanButton">
+                🛡️ Analyze SMS with AI
+            </button>
+        </form>
+
+        <p class="privacy-note">
+            This tool provides an estimated risk assessment, not a guarantee.
+        </p>
+    </section>
+
+    <div class="result-actions">
+        <a href="/" class="secondary-button">← Back to Home</a>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

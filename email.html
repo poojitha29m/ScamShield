@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Analysis | ScamShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">🛡️ ScamShield <span>AI</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </div>
+</nav>
+
+<main class="result-page">
+    <div class="result-heading">
+        <div class="eyebrow">EMAIL SECURITY</div>
+        <h1>Email Scam Analysis</h1>
+        <p>Check suspicious emails for phishing, impersonation and fraudulent requests.</p>
+    </div>
+
+    <section class="scanner-card">
+        <div class="feature-icon">✉️</div>
+        <h2>Analyze Your Email</h2>
+        <p>Paste the email subject and message content below.</p>
+
+        <form action="{{ url_for('analyze') }}" method="POST" id="scanForm">
+            <input type="hidden" name="input_type" value="EMAIL">
+
+            <label class="field-label" for="content">Email content</label>
+
+            <textarea
+                id="content"
+                name="content"
+                rows="10"
+                maxlength="10000"
+                placeholder="Paste the suspicious email here. Include the subject, sender details and message text if available..."
+                required></textarea>
+
+            <div class="textarea-footer">
+                <span>Remove personal information before submitting.</span>
+                <span id="charCount">0 / 10000</span>
+            </div>
+
+            <button type="submit" class="scan-button" id="scanButton">
+                🛡️ Analyze Email with AI
+            </button>
+        </form>
+
+        <p class="privacy-note">
+            Never paste passwords, OTPs or private account information.
+        </p>
+    </section>
+
+    <div class="result-actions">
+        <a href="/" class="secondary-button">← Back to Home</a>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

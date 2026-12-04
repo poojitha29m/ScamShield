@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment | ScamShield AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5faf7;
+            color: #17352c;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #123c30;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .brand span { color: #07966b; }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #40574e;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+        }
+
+        .heading p { color: #718078; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card, .panel {
+            background: white;
+            border: 1px solid #e1ece6;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .stat-card h2 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .low { color: #15966b; }
+        .medium { color: #d18b17; }
+        .high { color: #d94141; }
+
+        .panel { margin-top: 25px; }
+
+        .risk-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0 8px;
+        }
+
+        .track {
+            height: 12px;
+            background: #edf1ee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .low-fill { background: #15966b; }
+        .medium-fill { background: #e5a52f; }
+        .high-fill { background: #dc5555; }
+
+        .history-item {
+            border-top: 1px solid #edf1ee;
+            padding: 17px 0;
+        }
+
+        .history-item p {
+            color: #718078;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: #07885f;
+            color: white;
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 650px) {
+            .stats { grid-template-columns: 1fr; }
+            .heading h1 { font-size: 28px; }
+            .navbar { padding: 18px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">🛡️ ScamShield <span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>📊 Risk Assessment Dashboard</h1>
+        <p>Understand suspicious activity through AI-powered risk analysis.</p>
+    </div>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Scans</p>
+            <h2>{{ total_scans }}</h2>
+            <span>All completed analyses</span>
+        </div>
+
+        <div class="stat-card">
+            <p>High Risk Scans</p>
+            <h2 class="high">{{ high_count }}</h2>
+            <span>Scans with high estimated risk</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Low Risk Scans</p>
+            <h2 class="low">{{ low_count }}</h2>
+            <span>Scans with low estimated risk</span>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Risk Distribution</h2>
+        <p>Distribution of your completed scans.</p>
+
+        {% for item in risk_data %}
+
+            <div class="risk-row">
+                <strong>{{ item.label }}</strong>
+                <strong>{{ item.count }} scans</strong>
+            </div>
+
+            <div class="track">
+                <div class="fill {{ item.css }}"
+                     style="width: {{ item.percentage }}%;">
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Recent Risk Assessments</h2>
+
+        {% if scans %}
+
+            {% for scan in scans %}
+
+                <div class="history-item">
+
+                    <h3>
+                        {{ scan.input_type }} Analysis
+                        —
+                        <span class="{{ scan.risk|lower }}">
+                            {{ scan.risk }}
+                        </span>
+                    </h3>
+
+                    <p>
+                        Risk Score: {{ scan.score }}/100
+                    </p>
+
+                    <p>{{ scan.explanation }}</p>
+
+                    <small>{{ scan.created_at }}</small>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No risk assessments available yet. Complete your first scan!</p>
+
+        {% endif %}
+
+    </section>
+
+    <a href="/" class="back-button">← Back to Home</a>
+
+</main>
+
+</body>
+</html>
