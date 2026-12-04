@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Analysis | ScamShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">🛡️ ScamShield <span>AI</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </div>
+</nav>
+
+<main class="result-page">
+    <div class="result-heading">
+        <div class="eyebrow">LINK SECURITY</div>
+        <h1>Website URL Analysis</h1>
+        <p>Check a suspicious link before deciding whether to open it.</p>
+    </div>
+
+    <section class="scanner-card">
+        <div class="feature-icon">🔗</div>
+        <h2>Check a Website Link</h2>
+        <p>Enter the complete website address you want ScamShield AI to assess.</p>
+
+        <form action="{{ url_for('analyze') }}" method="POST" id="scanForm">
+            <input type="hidden" name="input_type" value="URL">
+
+            <label class="field-label" for="content">Website URL</label>
+
+            <input
+                type="url"
+                id="content"
+                name="content"
+                maxlength="10000"
+                placeholder="https://example.com"
+                required>
+
+            <div class="textarea-footer">
+                <span>Do not open suspicious links to test them.</span>
+                <span id="charCount">0 / 10000</span>
+            </div>
+
+            <button type="submit" class="scan-button" id="scanButton">
+                🛡️ Analyze Website URL
+            </button>
+        </form>
+
+        <p class="privacy-note">
+            This checks URL text patterns only. It does not visit or certify the website.
+        </p>
+    </section>
+
+    <div class="result-actions">
+        <a href="/" class="secondary-button">← Back to Home</a>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

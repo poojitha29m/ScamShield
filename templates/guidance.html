@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Guidance | ScamShield AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5faf7;
+            color: #17352c;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #123c30;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .brand span { color: #07966b; }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #40574e;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading h1 { font-size: 36px; }
+
+        .heading p { color: #718078; }
+
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .guidance-card {
+            background: white;
+            border: 1px solid #e1ece6;
+            padding: 28px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .guidance-card:hover {
+            transform: translateY(-4px);
+            border-color: #07966b;
+        }
+
+        .guidance-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .guidance-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .guidance-card p {
+            color: #718078;
+            line-height: 1.7;
+        }
+
+        .emergency {
+            background: #e8f7ef;
+            border: 1px solid #cde9d9;
+            border-radius: 15px;
+            padding: 28px;
+            margin-top: 30px;
+        }
+
+        .emergency h2 { color: #087a54; }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: #07885f;
+            color: white;
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 650px) {
+            .guidance-grid { grid-template-columns: 1fr; }
+            .heading h1 { font-size: 28px; }
+            .navbar { padding: 18px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        🛡️ ScamShield <span>AI</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>💡 Online Safety Guidance</h1>
+        <p>Learn how to identify scams and protect your digital identity.</p>
+    </div>
+
+    <section class="guidance-grid">
+
+        <div class="guidance-card">
+            <div class="icon">🔐</div>
+            <h2>Protect Your OTP</h2>
+            <p>
+                Never share OTPs, passwords, PINs or banking
+                credentials with anyone. Genuine support staff
+                should not ask you to disclose them.
+            </p>
+        </div>
+
+        <div class="guidance-card">
+            <div class="icon">🔗</div>
+            <h2>Verify Website Links</h2>
+            <p>
+                Check the website address carefully.
+                Avoid unknown shortened links and never enter
+                sensitive details on unverified websites.
+            </p>
+        </div>
+
+        <div class="guidance-card">
+            <div class="icon">💼</div>
+            <h2>Avoid Fake Job Offers</h2>
+            <p>
+                Verify recruiters and companies through official
+                websites. Be suspicious of job offers demanding
+                registration fees or security deposits.
+            </p>
+        </div>
+
+        <div class="guidance-card">
+            <div class="icon">📧</div>
+            <h2>Identify Email Scams</h2>
+            <p>
+                Check sender addresses and unexpected attachments.
+                Do not trust urgent requests simply because an
+                email uses a familiar company logo.
+            </p>
+        </div>
+
+        <div class="guidance-card">
+            <div class="icon">💳</div>
+            <h2>Secure Online Payments</h2>
+            <p>
+                Never approve unknown UPI collect requests.
+                Verify payment details before transferring money.
+            </p>
+        </div>
+
+        <div class="guidance-card">
+            <div class="icon">🚨</div>
+            <h2>Recognize Urgency Tricks</h2>
+            <p>
+                Scammers often create panic by threatening account
+                suspension or promising limited-time rewards.
+                Pause and verify independently.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="emergency">
+
+        <h2>🚨 What if you become a victim?</h2>
+
+        <p>
+            1. Immediately contact your bank or payment provider
+            through its official channel.
+        </p>
+
+        <p>
+            2. Report financial cyber fraud in India by calling
+            <strong>1930</strong>.
+        </p>
+
+        <p>
+            3. Submit a complaint at
+            <a href="https://cybercrime.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer">
+                National Cyber Crime Reporting Portal
+            </a>.
+        </p>
+
+        <p>
+            4. Preserve transaction IDs, messages and other
+            relevant evidence.
+        </p>
+
+    </section>
+
+    <a href="/" class="back-button">← Back to Home</a>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan History | ScamShield AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f8f6;
+    color: #17392f;
+}
+
+.navbar {
+    background: white;
+    padding: 19px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #103c30;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #07885f;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #53675e;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 31px;
+}
+
+.header p {
+    color: #718078;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.clear-btn {
+    background: #fff0f0;
+    color: #d54444;
+    border: 1px solid #f5cccc;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid #e8efeb;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.025);
+}
+
+.stat-icon {
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.stat-card p {
+    color: #819087;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 5px;
+}
+
+.total { color: #087d59; }
+.high { color: #dc4444; }
+.medium { color: #e69a22; }
+.low { color: #15966b; }
+
+/* HISTORY PANEL */
+
+.history-panel {
+    background: white;
+    margin-top: 28px;
+    border: 1px solid #e8efeb;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.025);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+}
+
+.search-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-filter input,
+.search-filter select {
+    padding: 11px 13px;
+    border: 1px solid #dce8e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    background: white;
+}
+
+.search-filter input:focus,
+.search-filter select:focus {
+    border-color: #07885f;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+th {
+    text-align: left;
+    background: #f5faf7;
+    color: #718078;
+    padding: 15px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #edf2ee;
+    font-size: 12px;
+    color: #52675d;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #f9fcfa;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eaf7ef;
+    color: #087d59;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.risk-high {
+    background: #fff0f0;
+    color: #d94141;
+}
+
+.risk-medium {
+    background: #fff6e8;
+    color: #c7861b;
+}
+
+.risk-low {
+    background: #eaf8f0;
+    color: #15966b;
+}
+
+.score {
+    font-weight: 700;
+}
+
+.view-btn {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #eaf7ef;
+    color: #087d59;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.empty-state .icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.empty-state h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.empty-state p {
+    color: #819087;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.empty-state a {
+    display: inline-block;
+    background: #07885f;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    background: #10392e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+footer span {
+    color: #b5d8c5;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .history-panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        🛡️ ScamShield <span>AI</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('risk') }}">Risk Assessment</a>
+        <a href="{{ url_for('guidance') }}">Safety Tips</a>
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="header">
+
+        <div>
+            <h1>📋 Scan History</h1>
+            <p>Review your previous AI scam detection results.</p>
+        </div>
+
+        {% if scans %}
+        <form action="{{ url_for('clear_history') }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete all scan history? This cannot be undone.');">
+
+            <button type="submit" class="clear-btn">
+                🗑 Clear All History
+            </button>
+
+        </form>
+        {% endif %}
+
+    </section>
+
+
+    <!-- CALCULATE STATISTICS -->
+
+    {% set total = scans|length %}
+    {% set high_count = namespace(value=0) %}
+    {% set medium_count = namespace(value=0) %}
+    {% set low_count = namespace(value=0) %}
+
+    {% for scan in scans %}
+        {% if scan.risk|lower == 'high' %}
+            {% set high_count.value = high_count.value + 1 %}
+        {% elif scan.risk|lower == 'medium' %}
+            {% set medium_count.value = medium_count.value + 1 %}
+        {% else %}
+            {% set low_count.value = low_count.value + 1 %}
+        {% endif %}
+    {% endfor %}
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p>Total Scans</p>
+            <h2 class="total">{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚨</div>
+            <p>High Risk</p>
+            <h2 class="high">{{ high_count.value }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <p>Medium Risk</p>
+            <h2 class="medium">{{ medium_count.value }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✓</div>
+            <p>Low Risk</p>
+            <h2 class="low">{{ low_count.value }}</h2>
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY TABLE -->
+
+    <section class="history-panel">
+
+        <div class="panel-heading">
+
+            <h2>Recent Scan Records</h2>
+
+            {% if scans %}
+            <div class="search-filter">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search scans...">
+
+                <select id="riskFilter">
+                    <option value="all">All Risk Levels</option>
+                    <option value="high">High Risk</option>
+                    <option value="medium">Medium Risk</option>
+                    <option value="low">Low Risk</option>
+                </select>
+
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="sms">SMS</option>
+                    <option value="email">Email</option>
+                    <option value="url">URL</option>
+                </select>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+
+        {% if scans %}
+
+        <div class="table-wrapper">
+
+            <table id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Submitted Content</th>
+                        <th>Risk Level</th>
+                        <th>Score</th>
+                        <th>Date & Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    <tr class="history-row"
+                        data-risk="{{ scan.risk|lower }}"
+                        data-type="{{ scan.input_type|lower }}">
+
+                        <td>
+                            <span class="type-badge">
+                                {{ scan.input_type }}
+                            </span>
+                        </td>
+
+                        <td style="max-width:230px; overflow-wrap:anywhere;">
+                            {{ scan.content|truncate(75, True, '...') }}
+                        </td>
+
+                        <td>
+
+                            {% if scan.risk|lower == 'high' %}
+                                <span class="risk-badge risk-high">
+                                    🔴 High
+                                </span>
+
+                            {% elif scan.risk|lower == 'medium' %}
+                                <span class="risk-badge risk-medium">
+                                    🟠 Medium
+                                </span>
+
+                            {% else %}
+                                <span class="risk-badge risk-low">
+                                    🟢 Low
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="score">
+                            {{ scan.score }}/100
+                        </td>
+
+                        <td>
+                            {{ scan.created_at }}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('view_scan', scan_id=scan.id) }}"
+                               class="view-btn">
+                                View Result →
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="noMatches"
+           style="display:none; text-align:center; padding:25px; color:#718078;">
+            No matching scan records found.
+        </p>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="icon">📭</div>
+
+            <h2>No Scan History Yet</h2>
+
+            <p>
+                Your completed scans will appear here.
+                Start by analyzing a suspicious message or URL.
+            </p>
+
+            <a href="/">Start Your First Scan →</a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+</main>
+
+
+<footer>
+    🛡️ <strong>ScamShield AI</strong>
+    <br>
+    <span>Think Before You Click. Stay Safe Online.</span>
+</footer>
+
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const riskFilter = document.getElementById("riskFilter");
+const typeFilter = document.getElementById("typeFilter");
+
+function filterHistory() {
+
+    const search = searchInput.value.toLowerCase();
+    const risk = riskFilter.value;
+    const type = typeFilter.value;
+
+    const rows = document.querySelectorAll(".history-row");
+
+    let visible = 0;
+
+    rows.forEach(row => {
+
+        const text = row.innerText.toLowerCase();
+
+        const matchesSearch = text.includes(search);
+        const matchesRisk = risk === "all" || row.dataset.risk === risk;
+        const matchesType = type === "all" || row.dataset.type === type;
+
+        if (matchesSearch && matchesRisk && matchesType) {
+            row.style.display = "";
+            visible++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    const noMatches = document.getElementById("noMatches");
+
+    if (noMatches) {
+        noMatches.style.display = visible === 0 ? "block" : "none";
+    }
+}
+
+if (searchInput) {
+    searchInput.addEventListener("input", filterHistory);
+    riskFilter.addEventListener("change", filterHistory);
+    typeFilter.addEventListener("change", filterHistory);
+}
+</script>
+
+</body>
+</html>
