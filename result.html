@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan Analysis | ScamShield AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f8f6;
+    color: #17392f;
+}
+
+:root {
+    --risk-color: #dc4444;
+    --risk-light: #fff0f0;
+}
+
+body.medium {
+    --risk-color: #e69a22;
+    --risk-light: #fff7e9;
+}
+
+body.low {
+    --risk-color: #15966b;
+    --risk-light: #eaf8f0;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    padding: 19px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #103c30;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #07885f;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #53675e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* PAGE */
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #718078;
+    font-size: 14px;
+}
+
+/* MAIN RESULT */
+
+.result-card {
+    background: white;
+    border-radius: 22px;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.05);
+    border: 1px solid #e8efeb;
+}
+
+.status {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 30px;
+    color: var(--risk-color);
+    background: var(--risk-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.result-left h2 {
+    font-size: 28px;
+    margin: 18px 0 10px;
+}
+
+.result-left p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SCORE CIRCLE */
+
+.score-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-circle {
+    width: 205px;
+    height: 205px;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            var(--risk-color) calc(var(--score) * 1%),
+            #e9efeb 0
+        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.score-inner {
+    width: 165px;
+    height: 165px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-number {
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--risk-color);
+    line-height: 1.2;
+}
+
+.score-inner small {
+    color: #87958e;
+    font-size: 12px;
+}
+
+.score-label {
+    margin-top: 17px;
+    font-size: 14px;
+    color: #718078;
+    font-weight: 600;
+}
+
+/* RISK METER */
+
+.meter-section {
+    background: white;
+    border-radius: 18px;
+    padding: 27px;
+    margin-top: 25px;
+    border: 1px solid #e8efeb;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.section-subtitle {
+    color: #829087;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 17px;
+    background: #edf1ee;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--risk-color);
+    border-radius: 30px;
+    animation: growBar 1.2s ease forwards;
+}
+
+@keyframes growBar {
+    from { width: 0; }
+    to { width: var(--score-width); }
+}
+
+.meter-note {
+    margin-top: 13px;
+    color: var(--risk-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* CONTENT GRID */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px;
+    margin-top: 25px;
+}
+
+.detail-card {
+    background: white;
+    border-radius: 17px;
+    padding: 27px;
+    border: 1px solid #e8efeb;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.025);
+}
+
+.detail-card h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f3f1;
+    color: #53675e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.item-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* SCANNED CONTENT */
+
+.scanned-content {
+    margin-top: 25px;
+    background: white;
+    padding: 27px;
+    border: 1px solid #e8efeb;
+    border-radius: 17px;
+}
+
+.content-type {
+    display: inline-block;
+    background: #eaf7ef;
+    color: #087d59;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 10px 0 15px;
+}
+
+.scanned-text {
+    background: #f6f9f7;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    color: #53675e;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+    margin-top: 25px;
+    padding: 18px;
+    background: #edf5f1;
+    border-radius: 12px;
+    color: #60746a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #07885f;
+    color: white;
+}
+
+.btn-secondary {
+    background: white;
+    color: #087d59;
+    border: 1px solid #b8d9c8;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #10392e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer span {
+    color: #a8d9bd;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    .result-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body class="{% if result.risk|lower == 'high' %}high{% elif result.risk|lower == 'medium' %}medium{% else %}low{% endif %}">
+
+{% set score = result.score|default(0)|int %}
+{% set score = [0, [score, 100]|min]|max %}
+
+<nav class="navbar">
+    <a href="/" class="logo">🛡️ ScamShield <span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('guidance') }}">Safety Tips</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>🔍 AI Scan Analysis</h1>
+        <p>Your submitted content has been analyzed by ScamShield AI.</p>
+    </div>
+
+    <!-- MAIN RESULT -->
+
+    <section class="result-card">
+
+        <div class="result-left">
+
+            <span class="status">
+                {% if result.risk|lower == 'high' %}
+                    ⚠ HIGH RISK DETECTED
+                {% elif result.risk|lower == 'medium' %}
+                    ⚡ MEDIUM RISK DETECTED
+                {% else %}
+                    ✓ LOW RISK DETECTED
+                {% endif %}
+            </span>
+
+            <h2>
+                {% if result.risk|lower == 'high' %}
+                    Potential Scam Detected!
+                {% elif result.risk|lower == 'medium' %}
+                    Be Careful Before Proceeding
+                {% else %}
+                    No Major Warning Signs Found
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if result.risk|lower == 'high' %}
+                    This content contains multiple suspicious indicators.
+                    Avoid clicking links, sharing information or making payments.
+                {% elif result.risk|lower == 'medium' %}
+                    Some suspicious indicators were identified.
+                    Verify the sender or website independently before proceeding.
+                {% else %}
+                    The analysis found fewer suspicious indicators.
+                    Still verify the source before sharing sensitive information.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="score-area">
+
+            <div class="score-circle"
+                 style="--score: {{ score }};">
+
+                <div class="score-inner">
+                    <div class="score-number">{{ score }}</div>
+                    <small>OUT OF 100</small>
+                </div>
+
+            </div>
+
+            <div class="score-label">AI Estimated Risk Score</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RISK METER -->
+
+    <section class="meter-section">
+
+        <h3 class="section-title">📊 Risk Level Indicator</h3>
+
+        <p class="section-subtitle">
+            Visual representation of the AI-generated risk score.
+        </p>
+
+        <div class="meter-labels">
+            <span style="color:#15966b;">LOW</span>
+            <span style="color:#e69a22;">MEDIUM</span>
+            <span style="color:#dc4444;">HIGH</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="--score-width: {{ score }}%;">
+            </div>
+        </div>
+
+        <p class="meter-note">
+            {% if result.risk|lower == 'high' %}
+                ⚠ High risk — Do not proceed without independent verification.
+            {% elif result.risk|lower == 'medium' %}
+                ⚡ Medium risk — Verify carefully before taking action.
+            {% else %}
+                ✓ Low risk — Continue to exercise normal online caution.
+            {% endif %}
+        </p>
+
+    </section>
+
+
+    <!-- EXPLANATION -->
+
+    <section class="scanned-content">
+
+        <h3 class="section-title">🤖 AI Analysis Explanation</h3>
+
+        <p style="color:#718078; font-size:13px; line-height:1.9;">
+            {{ result.explanation }}
+        </p>
+
+    </section>
+
+
+    <!-- WARNING SIGNS AND SAFETY TIPS -->
+
+    <section class="details-grid">
+
+        <div class="detail-card">
+
+            <h3>🚨 Warning Signs</h3>
+
+            {% if result.warning_signs %}
+
+                {% for warning in result.warning_signs %}
+
+                    <div class="list-item">
+                        <span class="item-icon">⚠️</span>
+                        <span>{{ warning }}</span>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p style="color:#718078; font-size:13px;">
+                    No specific warning signs were returned.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="detail-card">
+
+            <h3>🛡️ Safety Recommendations</h3>
+
+            {% if result.safety_tips %}
+
+                {% for tip in result.safety_tips %}
+
+                    <div class="list-item">
+                        <span class="item-icon">✓</span>
+                        <span>{{ tip }}</span>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p style="color:#718078; font-size:13px;">
+                    Always verify the source before sharing sensitive information.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- SCANNED CONTENT -->
+
+    <section class="scanned-content">
+
+        <h3 class="section-title">📄 Submitted Content</h3>
+
+        <span class="content-type">
+            {{ scan.input_type }} ANALYSIS
+        </span>
+
+        <div class="scanned-text">{{ scan.content }}</div>
+
+    </section>
+
+
+    <div class="disclaimer">
+        <strong>Important:</strong> This result is an AI-generated assessment,
+        not a guarantee that a website or message is safe or fraudulent.
+        The risk score is an indicator, not a verified probability.
+        Always independently verify suspicious links and requests.
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <a href="/" class="btn btn-primary">
+            🔄 Scan Another
+        </a>
+
+        <a href="{{ url_for('history') }}" class="btn btn-secondary">
+            📋 View Scan History
+        </a>
+
+        <a href="{{ url_for('guidance') }}" class="btn btn-secondary">
+            💡 Safety Guidance
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    🛡️ <strong>ScamShield AI</strong>
+    <br>
+    <span>Think Before You Click. Stay Safe Online.</span>
+</footer>
+
+</body>
+</html>

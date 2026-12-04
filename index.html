@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ScamShield AI | Smart Scam Detection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7faf8;
+    color: #17392f;
+}
+
+:root {
+    --green: #087d59;
+    --dark: #103c30;
+    --light: #e9f7ef;
+    --text: #61766d;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    background: rgba(255,255,255,0.96);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #50655c;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-button {
+    background: var(--green);
+    color: white !important;
+    padding: 12px 22px;
+    border-radius: 9px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+    background: linear-gradient(120deg, #eaf8f0, #f8fcf9);
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.tag {
+    display: inline-block;
+    background: #d5f1e2;
+    color: #087d59;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 59px);
+    line-height: 1.2;
+    color: #123d30;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #079568;
+}
+
+.hero p {
+    color: #657970;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #065e43;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #b9d9c8;
+    color: var(--dark);
+    background: white;
+}
+
+.secondary-btn:hover {
+    border-color: var(--green);
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(13,75,52,0.15);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    left: -25px;
+    background: white;
+    padding: 18px 23px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    font-size: 13px;
+}
+
+.floating-card strong {
+    color: var(--green);
+    font-size: 16px;
+    display: block;
+}
+
+/* STATS */
+
+.stats {
+    padding: 35px 8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: white;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px;
+}
+
+.stat h2 {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* GENERAL SECTION */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .small-title {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: clamp(27px, 4vw, 37px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SCANNER */
+
+.scanner-section {
+    background: white;
+}
+
+.scanner-box {
+    max-width: 800px;
+    margin: auto;
+    background: #f8fcf9;
+    border: 1px solid #e0eee5;
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 15px 40px rgba(16,60,48,0.06);
+}
+
+.scanner-box h3 {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.scanner-box .description {
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.scanner-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 17px 0 9px;
+}
+
+.scanner-box select,
+.scanner-box textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce9e1;
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.scanner-box textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.scanner-box select:focus,
+.scanner-box textarea:focus {
+    border-color: var(--green);
+}
+
+.scan-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.scan-btn:hover {
+    background: #065e43;
+    transform: translateY(-2px);
+}
+
+/* FEATURES */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid #e6eee8;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(10,80,50,0.1);
+}
+
+.feature-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.feature-content {
+    padding: 23px;
+}
+
+.feature-content h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.feature-content p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.feature-link {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* WHY US */
+
+.why-section {
+    background: #eaf7ef;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.why-grid img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.why-content h2 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.why-content p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.why-item {
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* CTA */
+
+.cta {
+    margin: 75px 8%;
+    padding: 55px 30px;
+    background: linear-gradient(120deg, #075c43, #0c9870);
+    color: white;
+    text-align: center;
+    border-radius: 22px;
+}
+
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #e0f5eb;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.cta a {
+    display: inline-block;
+    background: white;
+    color: #087d59;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #10392e;
+    color: white;
+    padding: 45px 8% 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p, footer a {
+    color: #c0d5ca;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.footer-bottom {
+    border-top: 1px solid #31564a;
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #b5cfc2;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        max-width: 650px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: auto;
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .floating-card {
+        left: 8px;
+        bottom: 10px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .scanner-box {
+        padding: 23px;
+    }
+
+    .cta {
+        margin: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">🛡️ ScamShield <span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#scanner">Scanner</a>
+        <a href="#features">Features</a>
+        <a href="{{ url_for('risk') }}">Risk Assessment</a>
+        <a href="{{ url_for('guidance') }}">Safety Tips</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="#scanner" class="nav-button">Scan Now</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="tag">✦ AI-POWERED DIGITAL PROTECTION</div>
+
+        <h1>
+            Stay Smart.<br>
+            Stay Safe.<br>
+            <span>Stop Online Scams.</span>
+        </h1>
+
+        <p>
+            Protect yourself from digital fraud with ScamShield AI.
+            Analyze suspicious messages, emails and website links
+            using AI-powered scam detection and risk assessment.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#scanner" class="primary-btn">Start Scanning →</a>
+            <a href="#features" class="secondary-btn">Explore Features</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85"
+            alt="Cybersecurity digital protection">
+
+        <div class="floating-card">
+            🛡️ AI Security Analysis
+            <strong>Your Digital Safety Matters</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>AI</h2>
+        <p>Powered Scam Analysis</p>
+    </div>
+
+    <div class="stat">
+        <h2>3-in-1</h2>
+        <p>SMS, Email and URL Scanning</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Access to Safety Guidance</p>
+    </div>
+
+</section>
+
+
+<!-- SCANNER -->
+
+<section class="section scanner-section" id="scanner">
+
+    <div class="section-heading">
+        <span class="small-title">SMART SCANNER</span>
+        <h2>Check Before You Trust</h2>
+        <p>Paste suspicious content below and let ScamShield AI analyze it.</p>
+    </div>
+
+    <div class="scanner-box">
+
+        <h3>🔍 AI Scam Detection</h3>
+
+        <p class="description">
+            Analyze suspicious messages, emails and website URLs.
+        </p>
+
+        <form action="{{ url_for('analyze') }}" method="POST">
+
+            <label for="input_type">Select Analysis Type</label>
+
+            <select name="input_type" id="input_type" required>
+                <option value="SMS">📱 SMS / Text Message</option>
+                <option value="EMAIL">📧 Email Message</option>
+                <option value="URL">🔗 Website URL</option>
+            </select>
+
+            <label for="content">Enter Your Content</label>
+
+            <textarea
+                name="content"
+                id="content"
+                placeholder="Paste your suspicious SMS, email or website URL here..."
+                required></textarea>
+
+            <button type="submit" class="scan-btn">
+                🛡️ Analyze with ScamShield AI
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+    <div class="section-heading">
+        <span class="small-title">OUR CAPABILITIES</span>
+        <h2>Powerful Protection Features</h2>
+        <p>One platform to identify suspicious digital activities.</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=700&q=80" alt="SMS security">
+            <div class="feature-content">
+                <h3>📱 SMS Detection</h3>
+                <p>Identify suspicious text messages, fake rewards, phishing attempts and fraudulent requests.</p>
+                <a href="{{ url_for('sms') }}" class="feature-link">Analyze SMS →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=700&q=80" alt="Email security">
+            <div class="feature-content">
+                <h3>📧 Email Analysis</h3>
+                <p>Examine suspicious emails and identify warning signs such as urgent requests and suspicious messages.</p>
+                <a href="{{ url_for('email') }}" class="feature-link">Analyze Email →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80" alt="Website security">
+            <div class="feature-content">
+                <h3>🔗 URL Analysis</h3>
+                <p>Inspect website addresses for suspicious patterns and potential phishing indicators.</p>
+                <a href="{{ url_for('url') }}" class="feature-link">Check URL →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Risk analytics">
+            <div class="feature-content">
+                <h3>📊 Risk Assessment</h3>
+                <p>View scan statistics, risk distribution and recent AI-generated assessments.</p>
+                <a href="{{ url_for('risk') }}" class="feature-link">View Dashboard →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Online safety">
+            <div class="feature-content">
+                <h3>💡 Safety Guidance</h3>
+                <p>Learn practical ways to identify fraud, avoid phishing and protect your digital identity.</p>
+                <a href="{{ url_for('guidance') }}" class="feature-link">Explore Tips →</a>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80" alt="Scan history">
+            <div class="feature-content">
+                <h3>📋 Scan History</h3>
+                <p>Review previous scans and access your saved scam analysis results.</p>
+                <a href="{{ url_for('history') }}" class="feature-link">View History →</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY SCAMSHIELD -->
+
+<section class="section why-section">
+
+    <div class="why-grid">
+
+        <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+            alt="Digital security awareness">
+
+        <div class="why-content">
+
+            <span class="small-title">WHY SCAMSHIELD AI?</span>
+
+            <h2>Think Before You Click.</h2>
+
+            <p>
+                Online scams are becoming increasingly sophisticated.
+                ScamShield AI helps users examine suspicious digital
+                content and understand possible warning signs before
+                trusting it.
+            </p>
+
+            <div class="why-item">✓ AI-powered content analysis</div>
+            <div class="why-item">✓ Risk score and explanation</div>
+            <div class="why-item">✓ Warning signs identification</div>
+            <div class="why-item">✓ Practical safety recommendations</div>
+            <div class="why-item">✓ Previous scan history</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Your Safety Starts With One Scan.</h2>
+
+    <p>
+        Don't trust suspicious messages or links blindly.
+        Analyze them before taking action.
+    </p>
+
+    <a href="#scanner">Protect Yourself Now →</a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>🛡️ ScamShield AI</h3>
+            <p>Smart AI-powered digital scam awareness and detection.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="/">Home</a></p>
+            <p><a href="#scanner">Scanner</a></p>
+            <p><a href="{{ url_for('risk') }}">Risk Assessment</a></p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <p><a href="{{ url_for('guidance') }}">Safety Guidance</a></p>
+            <p><a href="{{ url_for('history') }}">Scan History</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 ScamShield AI | Built for a Safer Digital World 🛡️
+    </div>
+
+</footer>
+
+</body>
+</html>

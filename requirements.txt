@@ -1,4 +1,11 @@
+<<<<<<< HEAD
 
 Flask
 groq
 python-dotenv
+=======
+Flask
+groq
+python-dotenv
+gunicorn
+>>>>>>> 50afe2b67ed049afc9e9bee4c4e9dfe91590d7af
